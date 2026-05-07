@@ -1,0 +1,19 @@
+<%= turbo_frame_tag time_entry do %>
+  <li class="time-entry<%= " time-entry--done" if time_entry.done %>">
+    <%= form_with model: [time_entry.card, time_entry], data: { controller: "form" } do |form| %>
+      <%= form.check_box :done, class: "checkbox", data: { action: "change->form#submit" } %>
+    <% end %>
+    <span class="time-entry__body">
+      <strong class="time-entry__duration"><%= time_entry.formatted_duration %></strong>
+      <% if time_entry.activity.present? %>
+        <span class="time-entry__activity"><%= time_entry.activity %></span>
+      <% end %>
+    </span>
+    <% if Current.user == time_entry.creator %>
+      <%= link_to edit_card_time_entry_path(time_entry.card, time_entry), class: "time-entry__edit" do %>
+        <span class="for-screen-reader">Edit time entry</span>
+        …
+      <% end %>
+    <% end %>
+  </li>
+<% end %>

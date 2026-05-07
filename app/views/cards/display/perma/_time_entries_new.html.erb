@@ -1,0 +1,36 @@
+<details class="time-entry__new-details">
+  <summary class="time-entry__add-summary">Zeit erfassen…</summary>
+
+  <%= form_with model: [card, TimeEntry.new], url: card_time_entries_path(card),
+        class: "time-entry__form",
+        data: { controller: "form" } do |form| %>
+
+    <div class="time-entry__form-fields">
+      <div class="time-entry__duration-inputs flex align-center gap-half">
+        <%= form.number_field :duration_hours, min: 0, value: 0, class: "input time-entry__hours",
+              aria: { label: "Stunden" }, autocomplete: "off" %>
+        <span class="txt-small">h</span>
+        <%= form.number_field :duration_minutes, min: 0, max: 59, value: 0, class: "input time-entry__minutes",
+              aria: { label: "Minuten" }, autocomplete: "off" %>
+        <span class="txt-small">m</span>
+      </div>
+
+      <%= form.text_field :activity, class: "input", placeholder: "Was wurde gemacht? (optional)",
+            autocomplete: "off", data: { "1p-ignore": "true" } %>
+
+      <div class="flex align-center gap-half">
+        <%= form.check_box :done, class: "checkbox" %>
+        <%= form.label :done, "Fertig" %>
+      </div>
+
+      <div class="flex align-center gap-half">
+        <%= form.label :project_id, "Projekt-ID (optional)", class: "txt-small" %>
+        <%= form.number_field :project_id, min: 1, class: "input time-entry__project-id", autocomplete: "off" %>
+      </div>
+    </div>
+
+    <%= form.button type: "submit", class: "btn btn--reversed txt-small margin-block-start-half" do %>
+      Zeit speichern
+    <% end %>
+  <% end %>
+</details>

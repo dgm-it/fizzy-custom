@@ -99,6 +99,7 @@ Rails.application.routes.draw do
       resources :assignments
       resource :self_assignment, only: :create
       resources :steps
+      resources :time_entries
       resources :taggings
 
       resources :comments do

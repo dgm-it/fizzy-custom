@@ -1,0 +1,40 @@
+<%= turbo_frame_tag @time_entry do %>
+  <li class="time-entry time-entry--edit">
+    <%= form_with model: [@card, @time_entry], data: { controller: "form" } do |form| %>
+      <div class="time-entry__form-fields">
+        <div class="time-entry__duration-inputs flex align-center gap-half">
+          <%= form.number_field :duration_hours, min: 0, class: "input time-entry__hours", aria: { label: "Hours" }, autocomplete: "off" %>
+          <span class="txt-small">h</span>
+          <%= form.number_field :duration_minutes, min: 0, max: 59, class: "input time-entry__minutes", aria: { label: "Minutes" }, autocomplete: "off" %>
+          <span class="txt-small">m</span>
+        </div>
+
+        <%= form.text_field :activity, class: "input", placeholder: "Was wurde gemacht? (optional)", autocomplete: "off", data: { "1p-ignore": "true" } %>
+
+        <div class="flex align-center gap-half">
+          <%= form.check_box :done, class: "checkbox" %>
+          <%= form.label :done, "Fertig" %>
+        </div>
+
+        <div class="flex align-center gap-half">
+          <%= form.label :project_id, "Projekt-ID (optional)", class: "txt-small" %>
+          <%= form.number_field :project_id, min: 1, class: "input time-entry__project-id", autocomplete: "off" %>
+        </div>
+      </div>
+
+      <div class="flex align-center gap-half margin-block-start-half">
+        <%= form.button type: "submit", class: "btn btn--positive txt-xx-small" do %>
+          <%= icon_tag "check" %>
+          <span class="for-screen-reader">Speichern</span>
+        <% end %>
+        <%= link_to "Abbrechen", card_time_entry_path(@card, @time_entry), data: { form_target: "cancel" }, hidden: true %>
+      </div>
+    <% end %>
+
+    <%= button_to card_time_entry_path(@card, @time_entry), method: :delete, class: "btn btn--negative txt-xx-small",
+          data: { turbo_confirm: "Zeiteintrag löschen?" } do %>
+      <%= icon_tag "trash" %>
+      <span class="for-screen-reader">Zeiteintrag löschen</span>
+    <% end %>
+  </li>
+<% end %>

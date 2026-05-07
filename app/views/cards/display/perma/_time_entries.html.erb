@@ -1,0 +1,9 @@
+<ol class="time-entries txt-small margin-block-start-auto">
+  <%= render partial: "cards/time_entries/time_entry", collection: card.time_entries.chronologically, as: :time_entry %>
+
+  <% unless card.closed? %>
+    <li id="<%= dom_id(card, :new_time_entry) %>" class="time-entry time-entry--new">
+      <%= render "cards/display/perma/time_entries_new", card: card %>
+    </li>
+  <% end %>
+</ol>

@@ -1,0 +1,9 @@
+<%= turbo_stream.before dom_id(@card, :new_time_entry) do %>
+  <%= render "cards/time_entries/time_entry", time_entry: @time_entry %>
+<% end %>
+
+<%= turbo_stream.replace dom_id(@card, :new_time_entry) do %>
+  <li id="<%= dom_id(@card, :new_time_entry) %>" class="time-entry time-entry--new">
+    <%= render "cards/display/perma/time_entries_new", card: @card %>
+  </li>
+<% end %>
