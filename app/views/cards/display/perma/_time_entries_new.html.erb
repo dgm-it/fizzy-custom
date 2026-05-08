@@ -1,4 +1,5 @@
-<details class="time-entry__new-details">
+<div data-controller="details">
+  <details data-details-target="details" class="time-entry__new-details">
   <summary class="time-entry__add-summary">Zeit erfassen…</summary>
 
   <%= form_with model: [card, TimeEntry.new], url: card_time_entries_path(card),
@@ -34,7 +35,8 @@
         Zeit speichern
       <% end %>
       <button type="button" class="btn btn--plain txt-small"
-              onclick="this.closest('details').removeAttribute('open')">Abbrechen</button>
+              data-action="click->details#close">Abbrechen</button>
     </div>
   <% end %>
-</details>
+  </details>
+</div>
