@@ -1,4 +1,4 @@
-<ol class="time-entries txt-small margin-block-start-auto">
+<ol class="time-entries txt-small">
   <%= render partial: "cards/time_entries/time_entry", collection: card.time_entries.chronologically, as: :time_entry %>
 
   <% unless card.closed? %>

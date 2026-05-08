@@ -29,8 +29,12 @@
       </div>
     </div>
 
-    <%= form.button type: "submit", class: "btn btn--reversed txt-small margin-block-start-half" do %>
-      Zeit speichern
-    <% end %>
+    <div class="flex align-center gap-half margin-block-start-half">
+      <%= form.button type: "submit", class: "btn btn--reversed txt-small" do %>
+        Zeit speichern
+      <% end %>
+      <button type="button" class="btn btn--plain txt-small"
+              onclick="this.closest('details').removeAttribute('open')">Abbrechen</button>
+    </div>
   <% end %>
 </details>
